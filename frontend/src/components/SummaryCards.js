@@ -8,7 +8,7 @@ export default function SummaryCards({ expenses }) {
   const balance = Math.round((income - spent) * 100) / 100;
   return (
     <section aria-label="Summary" className="grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">
-      <div className="card col-span-2 !bg-emerald-800 text-white lg:col-span-1">
+      <div className="card col-span-2 !bg-linear-to-br from-emerald-600 via-emerald-700 to-teal-900 text-white !shadow-xl shadow-emerald-900/20 lg:col-span-1">
         <p className="text-sm text-emerald-100">Balance</p>
         <p className="mt-1 text-4xl font-bold break-words">{money(balance)}</p>
       </div>

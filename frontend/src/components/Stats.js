@@ -20,7 +20,14 @@ export default function Stats({ expenses }) {
   });
   const max = Math.max(1, ...months.flatMap((m) => [m.in, m.out]));
   const bar = (value, color) => <div className={`w-3 rounded-full lg:w-4 ${color}`} style={{ height: `${(value / max) * 100}%` }} />;
-  const top = spentBy(expenses, (x) => x.category).slice(0, 3);
+  const byCategory = spentBy(expenses, (x) => x.category);
+  const spent = byCategory.reduce((s, [, v]) => s + v, 0);
+  const top = byCategory.slice(0, 3);
+  const rest = spent - top.reduce((s, [, v]) => s + v, 0);
+  const colors = ['#059669', '#0ea5e9', '#f59e0b'];
+  let end = 0;
+  const slices = top.map(([, v], i) => `${colors[i]} ${end}% ${(end += (v / spent) * 100)}%`);
+  if (rest > 0.001) slices.push(`#cbd5e1 ${end}% 100%`);
 
   return (
     <>
@@ -47,10 +54,17 @@ export default function Stats({ expenses }) {
       <section className="card">
         <h3 className="mb-5 font-semibold">Top spends</h3>
         {!top.length && <p className="label">No expenses yet.</p>}
+        {top.length > 0 && (
+          <div aria-hidden="true" className="mx-auto mb-6 flex h-36 w-36 items-center justify-center rounded-full"
+            style={{ background: `conic-gradient(${slices.join(', ')})` }}>
+            <div className="h-24 w-24 rounded-full bg-white" />
+          </div>
+        )}
         <ul className="space-y-5">
-          {top.map(([name, sum]) => (
+          {top.map(([name, sum], i) => (
             <li key={name} className="flex items-center gap-4">
               <span className="dot bg-slate-50" aria-hidden="true">{iconFor(name)}</span>
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colors[i] }} />
               <span className="min-w-0 flex-1 truncate">{name}</span>
               <span className="font-semibold">{money(sum)}</span>
             </li>

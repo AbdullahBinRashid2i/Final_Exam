@@ -11,9 +11,81 @@
     {
       "key": "id",
       "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "email",
+      "value": "demo@example.com"
+    },
+    {
+      "key": "password",
+      "value": "change-me-123"
     }
   ],
   "item": [
+    {
+      "name": "0a Sign up, first time only (201)",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/signup",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const t = pm.response.json().access_token; if (t) pm.collectionVariables.set(\"token\", t);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "0b Log in (200)",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const t = pm.response.json().access_token; if (t) pm.collectionVariables.set(\"token\", t);"
+            ]
+          }
+        }
+      ]
+    },
     {
       "name": "1 GET all (200)",
       "request": {
@@ -103,5 +175,15 @@
         "url": "{{baseUrl}}/api/expenses/00000000-0000-0000-0000-000000000000"
       }
     }
-  ]
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
 }

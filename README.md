@@ -24,18 +24,23 @@ Full-stack CRUD app: Next.js (frontend) → Express REST API (backend) → Supab
    ```
 Backend validation tests: `cd backend && npm test`. On Windows use `copy` instead of `cp`.
 
-Already created the table earlier? Run `backend/schema.sql` again. It adds custom categories and the `person` column without deleting data.
+Already created the table earlier? Run `backend/schema.sql` again. It adds custom categories, the `person` column and accounts without deleting data.
 
 ## API
+Sign up or log in first, then send `Authorization: Bearer <access_token>` with every `/api/expenses` request. Without it the API answers 401. Each user only sees their own records.
+
 | Method | URL | Body | Success | Errors |
 |---|---|---|---|---|
-| GET | /api/expenses (`?category=Food` optional) | none | 200 | 500 |
-| GET | /api/expenses/:id | none | 200 | 404, 500 |
-| POST | /api/expenses | title, amount, category, date, type, person (optional) | 201 | 400, 500 |
-| PUT | /api/expenses/:id | title, amount, category, date, type, person (optional) | 200 | 400, 404, 500 |
-| DELETE | /api/expenses/:id | none | 200 | 404, 500 |
+| POST | /api/auth/signup | email, password (8+ characters) | 201 | 400, 500 |
+| POST | /api/auth/login | email, password | 200 | 400, 401, 500 |
+| POST | /api/auth/refresh | refresh_token | 200 | 400, 401, 500 |
+| GET | /api/expenses (`?category=Food` optional) | none | 200 | 401, 500 |
+| GET | /api/expenses/:id | none | 200 | 401, 404, 500 |
+| POST | /api/expenses | title, amount, category, date, type, person (optional) | 201 | 400, 401, 500 |
+| PUT | /api/expenses/:id | title, amount, category, date, type, person (optional) | 200 | 400, 401, 404, 500 |
+| DELETE | /api/expenses/:id | none | 200 | 401, 404, 500 |
 
-`postman_collection.json` has a ready request for each, plus a 400 and a 404 case.
+`postman_collection.json` signs in (run 0a or 0b first), then has a ready request for each, plus a 400 and a 404 case.
 
 ## Deploy
 1. **Backend on Render:** New Web Service from the GitHub repo. Root directory `backend`, build `npm install`, start `npm start`. Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (the secret key) and `FRONTEND_URL`. Don't set `PORT`.
