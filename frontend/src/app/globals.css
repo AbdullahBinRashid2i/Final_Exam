@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 @layer components {
-  .phone { @apply min-w-0 space-y-4 rounded-[2.5rem] bg-white p-5 shadow-xl; }
-  .soft { @apply rounded-3xl bg-slate-50 p-4; }
-  .input { @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-2 focus:outline-emerald-200; }
-  .btn { @apply cursor-pointer rounded-full px-3 py-1 text-xs font-semibold disabled:cursor-default disabled:opacity-50; }
-  .dot { @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg; }
+  .card { @apply min-w-0 rounded-3xl bg-white p-5 shadow-sm lg:p-7; }
+  .label { @apply text-sm text-slate-500; }
+  .input { @apply w-full min-w-0 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base focus:border-emerald-500 focus:outline-2 focus:outline-emerald-200; }
+  .btn { @apply cursor-pointer rounded-2xl px-5 py-3 text-sm font-semibold disabled:cursor-default disabled:opacity-50; }
+  .icon-btn { @apply flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-900; }
+  .dot { @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-xl; }
 }

@@ -7,21 +7,17 @@ export default function SummaryCards({ expenses }) {
   const spent = total(expenses, 'Expense');
   const balance = Math.round((income - spent) * 100) / 100;
   return (
-    <section>
-      <p className="text-sm text-slate-500">Balance</p>
-      <p className={`text-4xl font-extrabold break-words ${balance < 0 ? 'text-red-500' : ''}`}>{money(balance)}</p>
-      <div className="mt-3 grid grid-cols-2 gap-3">
-        {[['Total Income', income, '↑', 'bg-emerald-100 text-emerald-600'],
-          ['Total Expense', spent, '↓', 'bg-red-100 text-red-500']].map(([label, value, arrow, color]) => (
-          <div key={label} className="flex items-center gap-2">
-            <span className={`dot ${color}`} aria-hidden="true">{arrow}</span>
-            <div className="min-w-0">
-              <p className="text-xs text-slate-500">{label}</p>
-              <p className="text-sm font-bold break-words">{money(value)}</p>
-            </div>
-          </div>
-        ))}
+    <section aria-label="Summary" className="grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">
+      <div className="card col-span-2 !bg-emerald-800 text-white lg:col-span-1">
+        <p className="text-sm text-emerald-100">Balance</p>
+        <p className="mt-1 text-4xl font-bold break-words">{money(balance)}</p>
       </div>
+      {[['Income', income, 'text-emerald-600'], ['Expense', spent, 'text-red-600']].map(([label, value, color]) => (
+        <div key={label} className="card max-lg:!p-4">
+          <p className="label">{label}</p>
+          <p className={`mt-1 text-lg font-bold break-words lg:text-3xl ${color}`}>{money(value)}</p>
+        </div>
+      ))}
     </section>
   );
 }
