@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "Expense Tracker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1 GET all (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/expenses"
+      }
+    },
+    {
+      "name": "2 POST create (201)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/expenses",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Groceries\",\n  \"amount\": 6500,\n  \"category\": \"Food\",\n  \"date\": \"2026-12-10\",\n  \"type\": \"Expense\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 GET by id (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/expenses/{{id}}"
+      }
+    },
+    {
+      "name": "4 PUT update (200)",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/expenses/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Groceries\",\n  \"amount\": 7000,\n  \"category\": \"Food\",\n  \"date\": \"2026-12-10\",\n  \"type\": \"Expense\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5 POST invalid (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/expenses",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"amount\": -5,\n  \"category\": \"Food\",\n  \"date\": \"2026-12-10\",\n  \"type\": \"Expense\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6 DELETE (200)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/expenses/{{id}}"
+      }
+    },
+    {
+      "name": "7 GET missing (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/expenses/00000000-0000-0000-0000-000000000000"
+      }
+    }
+  ]
+}
