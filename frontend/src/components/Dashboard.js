@@ -7,8 +7,9 @@ import ExpenseForm from '@/components/ExpenseForm';
 import ExpenseList from '@/components/ExpenseList';
 import Stats from '@/components/Stats';
 import Insights from '@/components/Insights';
+import ImportCsv from '@/components/ImportCsv';
 import { categoriesOf, peopleOf } from '@/lib/insights';
-import { getExpenses, createExpense, updateExpense, deleteExpense } from '@/lib/api';
+import { getExpenses, createExpense, updateExpense, deleteExpense, importExpenses } from '@/lib/api';
 
 export default function Dashboard({ user, onLogout }) {
   const [expenses, setExpenses] = useState(null); // null = not loaded yet
@@ -120,6 +121,8 @@ export default function Dashboard({ user, onLogout }) {
         )}
 
         {expenses && tab === 'insights' && <Insights expenses={expenses} />}
+
+        {expenses && <ImportCsv onImport={(rows) => change(() => importExpenses(rows))} />}
       </main>
 
       {/* bottom sheet on phones, centred box on desktop */}

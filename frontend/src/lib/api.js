@@ -64,4 +64,5 @@ async function request(path = '', method, body) {
 export const getExpenses = () => request();
 export const createExpense = (fields) => request('', 'POST', fields);
 export const updateExpense = (id, fields) => request(`/${id}`, 'PUT', fields);
+export const importExpenses = (rows) => request('/import', 'POST', { rows });
 export const deleteExpense = (id) => request(`/${id}`, 'DELETE');
