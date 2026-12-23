@@ -4,7 +4,7 @@ const cors = require('cors');
 const expenses = require('./routes/expenses');
 
 const app = express();
-const origins = ['http://localhost:3000', process.env.FRONTEND_URL?.replace(/\/$/, '')].filter(Boolean);
+const origins = ['http://localhost:3000', 'https://final-exam-livid-phi.vercel.app', process.env.FRONTEND_URL?.replace(/\/$/, '')].filter(Boolean);
 
 app.use(cors({ origin: origins }));
 app.use(express.json());
