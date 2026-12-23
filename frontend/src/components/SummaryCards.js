@@ -1,8 +1,6 @@
-export const money = (n) => `Rs ${Number(n).toLocaleString('en-PK', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+import { total } from '@/lib/insights';
 
-// Sum in paisa so decimals don't drift
-export const total = (items, type) =>
-  items.filter((i) => i.type === type).reduce((sum, i) => sum + Math.round(i.amount * 100), 0) / 100;
+export const money = (n) => `Rs ${Number(n).toLocaleString('en-PK', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
 
 export default function SummaryCards({ expenses }) {
   const income = total(expenses, 'Income');

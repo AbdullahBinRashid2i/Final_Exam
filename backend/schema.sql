@@ -3,11 +3,15 @@ CREATE TABLE IF NOT EXISTS public.expenses (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   title TEXT NOT NULL,
   amount NUMERIC(12, 2) NOT NULL CHECK (amount > 0),
-  category TEXT NOT NULL CHECK (category IN ('Food', 'Travel', 'Bills', 'Other')),
+  category TEXT NOT NULL,
   date DATE NOT NULL,
   type TEXT NOT NULL CHECK (type IN ('Income', 'Expense')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Custom categories and people (safe to run again on an existing table)
+ALTER TABLE public.expenses DROP CONSTRAINT IF EXISTS expenses_category_check;
+ALTER TABLE public.expenses ADD COLUMN IF NOT EXISTS person TEXT;
 
 -- Only the backend (service role key) may touch the table
 ALTER TABLE public.expenses ENABLE ROW LEVEL SECURITY;

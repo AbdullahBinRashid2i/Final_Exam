@@ -6,6 +6,8 @@ import FilterBar from '@/components/FilterBar';
 import ExpenseForm from '@/components/ExpenseForm';
 import ExpenseList from '@/components/ExpenseList';
 import Stats from '@/components/Stats';
+import Insights from '@/components/Insights';
+import { categoriesOf, peopleOf } from '@/lib/insights';
 import { getExpenses, createExpense, updateExpense, deleteExpense } from '@/lib/api';
 
 export default function Home() {
@@ -15,6 +17,7 @@ export default function Home() {
   const [editing, setEditing] = useState(null);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
+  const [person, setPerson] = useState('');
 
   const load = () =>
     getExpenses()
@@ -47,8 +50,16 @@ export default function Home() {
     if (await change(() => deleteExpense(id))) setEditing((e) => (e?.id === id ? null : e));
   }
 
+  const categories = categoriesOf(expenses ?? []);
+  const people = peopleOf(expenses ?? []);
+  // a filter whose last record is gone falls back to showing everything
+  const activeCategory = categories.includes(category) ? category : 'All';
+  const activePerson = people.includes(person) ? person : '';
   const shown = (expenses ?? []).filter(
-    (x) => x.title.toLowerCase().includes(search.trim().toLowerCase()) && (category === 'All' || x.category === category)
+    (x) =>
+      x.title.toLowerCase().includes(search.trim().toLowerCase()) &&
+      (activeCategory === 'All' || x.category === activeCategory) &&
+      (!activePerson || x.person === activePerson)
   );
 
   function edit(record) {
@@ -62,17 +73,24 @@ export default function Home() {
         <Header />
         {error && <p role="alert" className="rounded-2xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         {expenses && <SummaryCards expenses={expenses} />}
-        <FilterBar search={search} category={category} onSearch={setSearch} onCategory={setCategory} />
+        <FilterBar search={search} category={activeCategory} person={activePerson} categories={categories} people={people}
+          onSearch={setSearch} onCategory={setCategory} onPerson={setPerson} />
         {loading && <p className="soft text-center text-sm text-slate-500">Loading...</p>}
         {expenses && <ExpenseList expenses={shown} onEdit={edit} onDelete={remove} />}
       </div>
       <div id="form" className="phone">
-        <ExpenseForm key={editing?.id ?? 'new'} editing={editing} onSave={save} onCancel={() => setEditing(null)} />
+        <ExpenseForm key={editing?.id ?? 'new'} editing={editing} categories={categories} people={people} onSave={save} onCancel={() => setEditing(null)} />
       </div>
       {expenses && (
         <div className="phone">
           <Stats expenses={expenses} />
         </div>
+      )}
+      {expenses && (
+        <section className="phone lg:col-span-3" aria-label="Insights">
+          <h2 className="text-lg font-semibold">Monthly and yearly insights</h2>
+          <Insights expenses={expenses} />
+        </section>
       )}
       <a href="#form" aria-label="Add transaction"
         className="fixed right-5 bottom-5 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-3xl text-white shadow-lg lg:hidden">+</a>

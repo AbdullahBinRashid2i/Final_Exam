@@ -24,13 +24,15 @@ Full-stack CRUD app: Next.js (frontend) → Express REST API (backend) → Supab
    ```
 Backend validation tests: `cd backend && npm test`. On Windows use `copy` instead of `cp`.
 
+Already created the table earlier? Run `backend/schema.sql` again. It adds custom categories and the `person` column without deleting data.
+
 ## API
 | Method | URL | Body | Success | Errors |
 |---|---|---|---|---|
 | GET | /api/expenses (`?category=Food` optional) | none | 200 | 500 |
 | GET | /api/expenses/:id | none | 200 | 404, 500 |
-| POST | /api/expenses | title, amount, category, date, type | 201 | 400, 500 |
-| PUT | /api/expenses/:id | title, amount, category, date, type | 200 | 400, 404, 500 |
+| POST | /api/expenses | title, amount, category, date, type, person (optional) | 201 | 400, 500 |
+| PUT | /api/expenses/:id | title, amount, category, date, type, person (optional) | 200 | 400, 404, 500 |
 | DELETE | /api/expenses/:id | none | 200 | 404, 500 |
 
 `postman_collection.json` has a ready request for each, plus a 400 and a 404 case.

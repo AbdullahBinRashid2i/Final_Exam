@@ -1,5 +1,5 @@
 import { money } from './SummaryCards';
-import { ICONS } from './FilterBar';
+import { iconFor } from './FilterBar';
 
 export default function ExpenseList({ expenses, onEdit, onDelete }) {
   if (!expenses.length) {
@@ -10,11 +10,11 @@ export default function ExpenseList({ expenses, onEdit, onDelete }) {
       {expenses.map((x) => (
         <li key={x.id} className="flex items-start gap-3">
           <span className={`dot ${x.type === 'Income' ? 'bg-emerald-100' : 'bg-orange-50'}`} aria-hidden="true">
-            {ICONS[x.category]}
+            {iconFor(x.category)}
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold break-words">{x.title}</p>
-            <p className="text-xs text-slate-500">{x.category} · {x.date} · {x.type}</p>
+            <p className="text-xs text-slate-500">{x.category} · {x.date} · {x.type}{x.person && ` · ${x.person}`}</p>
           </div>
           <div className="text-right">
             <p className={`text-sm font-bold ${x.type === 'Income' ? 'text-emerald-600' : ''}`}>

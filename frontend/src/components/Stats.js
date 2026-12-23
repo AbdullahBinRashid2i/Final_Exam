@@ -1,5 +1,6 @@
-import { money, total } from './SummaryCards';
-import { CATEGORIES, ICONS } from './FilterBar';
+import { money } from './SummaryCards';
+import { iconFor } from './FilterBar';
+import { total, spentBy } from '@/lib/insights';
 
 // The six months ending at the newest record (or this month when there are none), oldest first.
 function lastMonths(expenses) {
@@ -23,10 +24,7 @@ export default function Stats({ expenses }) {
   const spent = total(expenses, 'Expense');
   const income = total(expenses, 'Income');
   const used = income ? Math.round((spent / income) * 100) : null;
-  const top = CATEGORIES.map((c) => [c, total(expenses.filter((x) => x.category === c), 'Expense')])
-    .filter(([, sum]) => sum > 0)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3);
+  const top = spentBy(expenses, (x) => x.category).slice(0, 3);
 
   return (
     <>
@@ -63,7 +61,7 @@ export default function Stats({ expenses }) {
         <div className="grid grid-cols-3 gap-2">
           {top.map(([name, sum]) => (
             <div key={name} className="soft flex flex-col items-center !p-3 text-center">
-              <span className="dot bg-white" aria-hidden="true">{ICONS[name]}</span>
+              <span className="dot bg-white" aria-hidden="true">{iconFor(name)}</span>
               <p className="mt-1 text-xs text-slate-500">{name}</p>
               <p className="text-xs font-bold break-all">{money(sum)}</p>
             </div>
