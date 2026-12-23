@@ -1,4 +1,4 @@
-export const money = (n) => `Rs ${Number(n).toLocaleString('en-PK', { maximumFractionDigits: 2 })}`;
+export const money = (n) => `Rs ${Number(n).toLocaleString('en-PK', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
 
 // Sum in paisa so decimals don't drift
 const total = (items, type) =>
