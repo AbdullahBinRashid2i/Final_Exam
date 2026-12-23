@@ -5,6 +5,7 @@ import SummaryCards from '@/components/SummaryCards';
 import FilterBar from '@/components/FilterBar';
 import ExpenseForm from '@/components/ExpenseForm';
 import ExpenseList from '@/components/ExpenseList';
+import Stats from '@/components/Stats';
 import { getExpenses, createExpense, updateExpense, deleteExpense } from '@/lib/api';
 
 export default function Home() {
@@ -50,21 +51,31 @@ export default function Home() {
     (x) => x.title.toLowerCase().includes(search.trim().toLowerCase()) && (category === 'All' || x.category === category)
   );
 
+  function edit(record) {
+    setEditing(record);
+    document.getElementById('form').scrollIntoView({ behavior: 'smooth' });
+  }
+
   return (
-    <>
-      <Header />
-      <main className="mx-auto max-w-5xl space-y-4 px-4 py-6">
-        {error && <p role="alert" className="rounded-lg border border-rose-300 bg-rose-50 p-3 text-rose-700">{error}</p>}
+    <main className="mx-auto grid max-w-6xl items-start gap-6 p-4 lg:grid-cols-3 lg:py-10">
+      <div className="phone">
+        <Header />
+        {error && <p role="alert" className="rounded-2xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         {expenses && <SummaryCards expenses={expenses} />}
-        <div className="grid items-start gap-4 md:grid-cols-[18rem_1fr]">
-          <ExpenseForm key={editing?.id ?? 'new'} editing={editing} onSave={save} onCancel={() => setEditing(null)} />
-          <section className="space-y-3">
-            <FilterBar search={search} category={category} onSearch={setSearch} onCategory={setCategory} />
-            {loading && <p className="card text-center text-slate-500">Loading...</p>}
-            {expenses && <ExpenseList expenses={shown} onEdit={setEditing} onDelete={remove} />}
-          </section>
+        <FilterBar search={search} category={category} onSearch={setSearch} onCategory={setCategory} />
+        {loading && <p className="soft text-center text-sm text-slate-500">Loading...</p>}
+        {expenses && <ExpenseList expenses={shown} onEdit={edit} onDelete={remove} />}
+      </div>
+      <div id="form" className="phone">
+        <ExpenseForm key={editing?.id ?? 'new'} editing={editing} onSave={save} onCancel={() => setEditing(null)} />
+      </div>
+      {expenses && (
+        <div className="phone">
+          <Stats expenses={expenses} />
         </div>
-      </main>
-    </>
+      )}
+      <a href="#form" aria-label="Add transaction"
+        className="fixed right-5 bottom-5 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-3xl text-white shadow-lg lg:hidden">+</a>
+    </main>
   );
 }
