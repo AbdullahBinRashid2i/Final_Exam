@@ -36,6 +36,6 @@ Backend validation tests: `cd backend && npm test`. On Windows use `copy` instea
 `postman_collection.json` has a ready request for each, plus a 400 and a 404 case.
 
 ## Deploy
-1. **Backend (Render or Railway):** root directory `backend`, build `npm install`, start `npm start`. Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `FRONTEND_URL` (the Vercel URL). The host sets `PORT`.
-2. **Frontend (Vercel):** root directory `frontend`. Set `NEXT_PUBLIC_API_URL` to the backend URL before building.
-3. Set `FRONTEND_URL` on the backend to the final Vercel URL and redeploy it.
+1. **Backend on Render:** New Web Service from the GitHub repo. Root directory `backend`, build `npm install`, start `npm start`. Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (the secret key) and `FRONTEND_URL`. Don't set `PORT`.
+2. **Frontend on Vercel:** import the same repo with the repo root as root directory (`vercel.json` points to `frontend`). Set `NEXT_PUBLIC_API_URL` to the Render URL.
+3. Set `FRONTEND_URL` on Render to the final Vercel URL. If you change `NEXT_PUBLIC_API_URL`, redeploy on Vercel.
